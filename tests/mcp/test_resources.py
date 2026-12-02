@@ -12,8 +12,8 @@ class MockFastMCPModule:
         TextResource = None
 
 
-sys.modules["fastmcp"] = MockFastMCPModule
-sys.modules["fastmcp.resources"] = MockFastMCPModule.resources
+sys.modules["fastmcp"] = MockFastMCPModule  # ty: ignore[invalid-assignment]
+sys.modules["fastmcp.resources"] = MockFastMCPModule.resources  # ty: ignore[invalid-assignment]
 
 
 class MockFastMCP:
@@ -86,7 +86,7 @@ def test_register_resources_dry_run():
         )
     ]
 
-    register_resources(mock_mcp, definitions, include_static=False)
+    register_resources(mock_mcp, definitions, include_static=False)  # ty: ignore[invalid-argument-type]
     assert "resource://converter/{name}" in mock_mcp.registered_routes
 
 
